@@ -1,0 +1,35 @@
+# ===============================================================================
+# LinAI - Linux Systems & SRE AI Assistant Requirements
+# ===============================================================================
+# 
+# 1. SYSTEM PREREQUISITE: Ollama & Qwen LLM Setup
+# -------------------------------------------------------------------------------
+# Install Ollama (Linux/Ubuntu/Debian):
+#   curl -fsSL https://ollama.com/install.sh | sh
+#
+# Pull the required Qwen model (Default for LinAI):
+#   ollama pull qwen2.5:3b
+#
+# (Optional) Additional supported local models:
+#   ollama pull qwen3:4b
+#   ollama pull llama3.2:latest
+#   ollama pull mistral:latest
+#
+# Ensure Ollama service is active:
+#   ollama serve
+# ===============================================================================
+
+# 2. PYTHON DEPENDENCIES
+# -------------------------------------------------------------------------------
+# Base LinAI uses Python 3.10+ Standard Library (urllib, json, re, argparse, 
+# subprocess, getpass, datetime).
+
+# SSH Remote Server Execution & Key Management
+paramiko>=3.4.0
+
+# HTTP Requests Handling
+requests>=2.31.0
+
+# Cross-Platform GNU Readline Support (macOS / Windows)
+gnureadline>=8.0.0; sys_platform == 'darwin'
+pyreadline3>=3.4.1; sys_platform == 'win32'
